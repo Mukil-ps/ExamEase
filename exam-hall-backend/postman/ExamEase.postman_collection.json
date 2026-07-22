@@ -1,0 +1,85 @@
+{
+  "info": { "name": "ExamEase API", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Check email available",
+          "request": { "method": "GET", "url": "{{baseUrl}}/auth/email-available?email=test@student.annauniv.edu" }
+        },
+        {
+          "name": "Register - Send OTP",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/register/send-otp",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Student\",\n  \"rollNo\": \"21CS999\",\n  \"department\": \"CSE\",\n  \"email\": \"teststudent@student.annauniv.edu\",\n  \"password\": \"Test@1234\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Register - Verify OTP",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/register/verify-otp",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"teststudent@student.annauniv.edu\",\n  \"otp\": \"PASTE_FROM_SERVER_CONSOLE\",\n  \"pendingToken\": \"PASTE_FROM_PREVIOUS_RESPONSE\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"teststudent@student.annauniv.edu\",\n  \"password\": \"Test@1234\"\n}"
+            }
+          }
+        },
+        { "name": "Get current user (/me)", "request": { "method": "GET", "url": "{{baseUrl}}/auth/me" } },
+        { "name": "Logout", "request": { "method": "POST", "url": "{{baseUrl}}/auth/logout" } }
+      ]
+    },
+    {
+      "name": "Rep",
+      "item": [
+        { "name": "Get available halls", "request": { "method": "GET", "url": "{{baseUrl}}/rep/halls/available?date=2026-07-20&block=A" } },
+        {
+          "name": "Book a hall",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/rep/bookings",
+            "body": { "mode": "raw", "raw": "{\n  \"hallId\": \"PASTE_HALL_ID_HERE\",\n  \"date\": \"2026-07-20\",\n  \"timeSlot\": \"10:00-12:00\",\n  \"purpose\": \"CA1, CSE-B\"\n}" }
+          }
+        },
+        { "name": "My bookings", "request": { "method": "GET", "url": "{{baseUrl}}/rep/bookings" } }
+      ]
+    },
+    {
+      "name": "Staff",
+      "item": [
+        { "name": "Dashboard", "request": { "method": "GET", "url": "{{baseUrl}}/staff/dashboard" } },
+        { "name": "Get halls", "request": { "method": "GET", "url": "{{baseUrl}}/staff/halls" } },
+        {
+          "name": "Suggest halls (calls ML service)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/staff/allocate/suggest",
+            "body": { "mode": "raw", "raw": "{\n  \"subject\": \"Data Structures\",\n  \"section\": \"CSE-A\",\n  \"students\": 65\n}" }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:5000/api" }]
+}

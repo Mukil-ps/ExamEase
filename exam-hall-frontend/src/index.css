@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #F7E8E4;
+  --color-panel: #DDCBC0;
+  --color-panel-soft: #F0E2DC;
+  --color-input: #ECE0D8;
+  --color-ink: #3E332F;
+  --color-muted: #8C7B74;
+  --color-accent: #A97C73;
+  --color-dark: #241C17;
+  --color-sidebar: #6B5750;
+  --color-sidebar-soft: #7C6961;
+  --color-link: #28428F;
+  --color-border: rgba(0, 0, 0, 0.08);
+}
+
+/* Strict grayscale -- every value here is black, white, or a shade
+   between them. No pink, no warm tones, nothing carried over from
+   the light theme. */
+.dark {
+  --color-bg: #000000;
+  --color-panel: #000000;
+  --color-panel-soft: #0A0A0A;
+  --color-input: #0A0A0A;
+  --color-ink: #FFFFFF;
+  --color-muted: #B3B3B3;
+  --color-accent: #FFFFFF;
+  --color-dark: #1A1A1A;
+  --color-sidebar: #000000;
+  --color-sidebar-soft: #1A1A1A;
+  --color-link: #FFFFFF;
+  --color-border: rgba(255, 255, 255, 0.18);
+}
+
+html, body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+* { box-sizing: border-box; }
+:focus-visible { outline: 2px solid #28428F; outline-offset: 2px; }
+
+@layer components {
+  .input {
+    @apply w-full rounded-field bg-input px-4 py-3 text-sm outline-none border border-border;
+  }
+}
